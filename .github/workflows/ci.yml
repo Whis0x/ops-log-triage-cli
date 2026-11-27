@@ -1,0 +1,13 @@
+name: Shell & Docker CI
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Bash Triage Suite
+        run: ./tests/run_tests.sh
+      - name: Build & Smoke-Test Docker Image
+        run: |
+          docker build -t ops-log-triage .
+          docker run --rm -v "$PWD/tests:/data" ops-log-triage /data/sample.log | grep -q "Errors/Fatal: 2"

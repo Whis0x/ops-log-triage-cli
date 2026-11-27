@@ -1,0 +1,4 @@
+2026-11-27T10:00:01Z [INFO] gateway: listener bound on :8080
+2026-11-27T10:00:04Z [WARN] upstream: retry budget at 75%
+2026-11-27T10:00:09Z [ERROR] worker: idempotency lease lock timeout on tx-991
+2026-11-27T10:00:12Z [FATAL] db: primary connection pool exhausted
